@@ -22,3 +22,7 @@ The folder has to be called `sprite-pixelate`. Then ask Claude Code to pixelate 
 - For tile sheets only: `clean_vine_gaps.lua` and `check_vine_gaps.py`, which are not in this repo.
 
 The paths in `SKILL.md` (Python, palette, tile sheet tools) are those of the PC it was made on. Change them on another one.
+
+## Licence
+
+MIT, see `LICENSE`.
