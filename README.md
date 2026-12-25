@@ -11,7 +11,7 @@ A Claude Code skill that turns AI videos (or raw frames) of a character into cle
 
 ## Install
 
-    git clone <this repo> "%USERPROFILE%\.claude\skills\sprite-pixelate"
+    git clone https://github.com/Tarrantx/sprite-pixelate.git "%USERPROFILE%\.claude\skills\sprite-pixelate"
 
 The folder has to be called `sprite-pixelate`. Then ask Claude Code to pixelate a clip.
 
