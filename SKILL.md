@@ -69,7 +69,7 @@ Steps 4 to 10 run on ONE frame first (`test`), then on everything (`build`, `fin
 7. **Pixel density.** x1 leaves the pixels alone. For x2 / x4 the centre pixel of each block is kept, and a block counts as ONE pixel until
    it is saved, so that the outline rule sees art pixels, not blocks.
 8. **Clean the outline.** A pixel on the outline goes when it is much lighter than the body right behind it. Claws, horns, studs, teeth and
-   chains are protected. Specks this cuts loose go too. (The Aseprite rule, same result pixel for pixel.)
+   chains are protected. Specks this cuts loose go too. (Same rule and result as `clean_outline.lua`, but no Aseprite needed.)
 9. **Repair frames** by hand where needed. Stop and ask; see below.
 10. **Reduce to the palette.** One palette for all clips of the character, so colours do not flicker. No dithering. 64 = 63 + transparent.
 11. **Save to a new folder** with nothing but the finished frames in it. Originals stay untouched.
@@ -106,9 +106,20 @@ Point `check` at the folder of cut-out PNGs (transparent background is kept, no 
 - outline only: `density=` as the frames are, `palette=` their own palette file (or `full`)
 - palette only: `outline=no palette=64`
 
+## Aseprite clean-up (requires Aseprite and aseprite-mcp)
+For the tile sheets below, or when the user wants a finished sprite's outline cleaned in Aseprite. The video steps above never need it.
+Requires Aseprite and the aseprite-mcp server (https://github.com/diivi/aseprite-mcp). If its `run_lua_script` tool is not there, also not as
+a deferred tool, tell the user what is missing; with Aseprite alone the same lines work from a file: `Aseprite.exe -b --script run.lua`.
+Scripts and their guide: `C:\Scripts\aseprite\` (read `README.md` there first). With `run_lua_script`, forward slashes, absolute paths:
+
+    dofile("C:/Scripts/aseprite/clean_outline.lua")     print(clean("C:/.../in.png", "C:/.../out.png"))
+    dofile("C:/Scripts/aseprite/clean_vine_gaps.lua")   print(cleanGaps("C:/.../in.png", "C:/.../out.png", 64))
+
+Both write a new file and only clear pixels. Never give the same path for in and out.
+
 ## Tile sheets
-Flat dark background shut in by vines or moss. No resize, no palette, no questions about them. Read `C:\Scripts\aseprite\README.md` and use
-`clean_vine_gaps.lua` + `check_vine_gaps.py` beside it. What matters:
+Flat dark background shut in by vines or moss. No resize, no palette, no questions about them. Use `clean_vine_gaps.lua` as above, then
+`check_vine_gaps.py` beside it. What matters:
 - The colour test fits Mossy Ruins only. For another sheet look at its darkest colours first.
 - Mossy Ruins Block 2, `sheet_*` and `packed_*` fade to black on purpose. The script stops on them; leave it so.
 - Work on a copy, show before and after on a light background, back up before replacing a sheet in use (Godot closed), rebuild the

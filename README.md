@@ -19,9 +19,25 @@ The folder has to be called `sprite-pixelate`. Then ask Claude Code to pixelate 
 
 - Python 3.12 with `numpy`, `scipy`, `Pillow`, and `ffmpeg` / `ffprobe` on the PATH.
 - For BiRefNet only: `bg_engine.py` (PyTorch, `transformers`). Its folder is `BG_ENGINE` at the top of `scripts/pixelate.py`.
-- For tile sheets only: `clean_vine_gaps.lua` and `check_vine_gaps.py`, which are not in this repo.
+- For the Aseprite clean-up only: Aseprite and aseprite-mcp, see below.
 
 The paths in `SKILL.md` (Python, palette, tile sheet tools) are those of the PC it was made on. Change them on another one.
+
+## Aseprite clean-up (optional)
+
+Two clean-ups run inside Aseprite, on pictures that are already pixel art:
+
+| Script | Clears |
+|---|---|
+| `clean_outline.lua` | light pixels a green screen left on a sprite's outline; claws, horns, teeth and chains stay |
+| `clean_vine_gaps.lua` | flat dark background shut in by vines or moss on a tile sheet |
+
+They require:
+
+- [Aseprite](https://www.aseprite.org/) (paid program)
+- [aseprite-mcp](https://github.com/diivi/aseprite-mcp), connected to Claude Code. Claude runs the scripts with its `run_lua_script` tool.
+
+Turning videos into frames needs neither: the outline step in `scripts/steps.py` is the same rule in Python.
 
 ## Licence
 
