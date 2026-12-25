@@ -293,7 +293,7 @@ def clean_outline(a, contrast=30):
     """Leftover light pixels on the outline (1 px = 1 art px). An outline pixel goes when it is over `contrast` lighter than the body within
     2 px of it, unless a pixel nearly as light lies next to it further in (claw, horn, stud), it is strongly coloured (chain, lava), or it is
     bright and warm or nearly white (teeth). Up to three rounds; then the specks this cut loose. Same rule, pixel for pixel, as
-    C:/Scripts/aseprite/clean_outline.lua."""
+    aseprite/clean_outline.lua."""
     a = a.copy()
     r, g, b = (a[..., i].astype(float) for i in range(3))
     light, top = 0.299 * r + 0.587 * g + 0.114 * b, np.maximum(np.maximum(r, g), b)

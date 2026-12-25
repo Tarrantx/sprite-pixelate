@@ -110,16 +110,17 @@ Point `check` at the folder of cut-out PNGs (transparent background is kept, no 
 For the tile sheets below, or when the user wants a finished sprite's outline cleaned in Aseprite. The video steps above never need it.
 Requires Aseprite and the aseprite-mcp server (https://github.com/diivi/aseprite-mcp). If its `run_lua_script` tool is not there, also not as
 a deferred tool, tell the user what is missing; with Aseprite alone the same lines work from a file: `Aseprite.exe -b --script run.lua`.
-Scripts and their guide: `C:\Scripts\aseprite\` (read `README.md` there first). With `run_lua_script`, forward slashes, absolute paths:
+The scripts are in `aseprite/` in this skill's folder; the notes at the top of each say how it decides. With `run_lua_script`, absolute paths
+with forward slashes (SKILL = this skill's folder):
 
-    dofile("C:/Scripts/aseprite/clean_outline.lua")     print(clean("C:/.../in.png", "C:/.../out.png"))
-    dofile("C:/Scripts/aseprite/clean_vine_gaps.lua")   print(cleanGaps("C:/.../in.png", "C:/.../out.png", 64))
+    dofile("SKILL/aseprite/clean_outline.lua")     print(clean("C:/.../in.png", "C:/.../out.png"))
+    dofile("SKILL/aseprite/clean_vine_gaps.lua")   print(cleanGaps("C:/.../in.png", "C:/.../out.png", 64))      -- tile size; 128 px tiles: 128, 32, 16
 
 Both write a new file and only clear pixels. Never give the same path for in and out.
 
 ## Tile sheets
 Flat dark background shut in by vines or moss. No resize, no palette, no questions about them. Use `clean_vine_gaps.lua` as above, then
-`check_vine_gaps.py` beside it. What matters:
+`check_vine_gaps.py` beside it. `C:\Scripts\aseprite\README.md` (this PC only) lists which sheets are done. What matters:
 - The colour test fits Mossy Ruins only. For another sheet look at its darkest colours first.
 - Mossy Ruins Block 2, `sheet_*` and `packed_*` fade to black on purpose. The script stops on them; leave it so.
 - Work on a copy, show before and after on a light background, back up before replacing a sheet in use (Godot closed), rebuild the
