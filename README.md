@@ -25,12 +25,13 @@ The paths in `SKILL.md` (Python, palette) are those of the PC it was made on. Ch
 
 ## Aseprite clean-up (optional)
 
-Two clean-ups run inside Aseprite, on pictures that are already pixel art. The scripts are in `aseprite/`:
+Three clean-ups run inside Aseprite, on pictures that are already pixel art. The scripts are in `aseprite/`:
 
 | Script | Clears |
 |---|---|
 | `clean_outline.lua` | light pixels a green screen left on a sprite's outline; claws, horns, teeth and chains stay |
 | `clean_vine_gaps.lua` | flat dark background shut in by vines or moss on a tile sheet. Its colour test fits one tileset; for another, change `isDark` at the top |
+| `clean_effect.lua` | a sword slash, trail, burst or glow painted into a character's frame, step by step as you list it; repairs what it covered and can redraw the sword |
 
 They require:
 

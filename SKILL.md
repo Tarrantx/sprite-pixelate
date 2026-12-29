@@ -1,6 +1,6 @@
 ---
 name: sprite-pixelate
-description: Turn AI videos or raw frames of a character into clean pixel-art sprite frames - nearest-neighbour resize, background removal (colour key, BiRefNet when needed), pixel density x1/x2/x4, outline clean-up, frame repairs, shared palette (64 colours) - and clear leftover background from finished sprites and tile sheets. Use it whenever the user asks to pixelate, resize or scale down a clip, sprite or animation, key out or remove the green / grey background of a character clip, reduce frames to 64 colours or a palette, clean light pixels or a green fringe off a sprite's outline, or turn Wan / MiniMax H3 / other AI video output into sprites or game frames, even when they only say "pixelate both", "do the pixel step" or "clean up the edges". Also for black or dark background trapped between vines or moss on a tile sheet.
+description: Turn AI videos or raw frames of a character into clean pixel-art sprite frames - nearest-neighbour resize, background removal (colour key, BiRefNet when needed), pixel density x1/x2/x4, outline clean-up, frame repairs, shared palette (64 colours) - and clear leftover background from finished sprites and tile sheets. Use it whenever the user asks to pixelate, resize or scale down a clip, sprite or animation, key out or remove the green / grey background of a character clip, reduce frames to 64 colours or a palette, clean light pixels or a green fringe off a sprite's outline, or turn Wan / MiniMax H3 / other AI video output into sprites or game frames, even when they only say "pixelate both", "do the pixel step" or "clean up the edges". Also for a sword slash, trail, glow or other effect that is painted into a character's frames and has to come out, and for black or dark background trapped between vines or moss on a tile sheet.
 ---
 
 # Sprite pixelate
@@ -107,7 +107,8 @@ Point `check` at the folder of cut-out PNGs (transparent background is kept, no 
 - palette only: `outline=no palette=64`
 
 ## Aseprite clean-up (requires Aseprite and aseprite-mcp)
-For the tile sheets below, or when the user wants a finished sprite's outline cleaned in Aseprite. The video steps above never need it.
+For the tile sheets below, when the user wants a finished sprite's outline cleaned in Aseprite, or when an effect painted into the frames has to
+come out (next section). The video steps above never need it.
 Requires Aseprite and the aseprite-mcp server (https://github.com/diivi/aseprite-mcp). If its `run_lua_script` tool is not there, also not as
 a deferred tool, tell the user what is missing; with Aseprite alone the same lines work from a file: `Aseprite.exe -b --script run.lua`.
 The scripts are in `aseprite/` in this skill's folder; the notes at the top of each say how it decides. With `run_lua_script`, absolute paths
@@ -117,6 +118,31 @@ with forward slashes (SKILL = this skill's folder):
     dofile("SKILL/aseprite/clean_vine_gaps.lua")   print(cleanGaps("C:/.../in.png", "C:/.../out.png", 64))      -- tile size; 128 px tiles: 128, 32, 16
 
 Both write a new file and only clear pixels. Never give the same path for in and out.
+
+## Painted-in effects (slash, trail, burst, glow)
+A character's frames often come with an effect drawn into them. Before laying new effects over a character, look for one: a recoloured old
+slash under a new one still reads as two slashes, so clear it. `aseprite/clean_effect.lua` does it, from a list of steps per frame:
+
+    dofile("SKILL/aseprite/clean_effect.lua")
+    print(cleanEffect("C:/.../swing_07.png", "C:/.../clean/swing_07.png", {
+      { "erase", { 140,62, 240,62, 240,120, 199,91 } },                                 -- the slash beside him
+      { "paint", { 54,157, 116,177 }, "cloth" },                                       -- where it crossed his trousers
+      { "copy", "C:/.../swing_12.png", { 60,126, 172,174 }, 2, -1, true },              -- legs it hid, from a neighbour
+      { "blade", 204,94, 182,63, -2 }, { "specks", 12 } },                              -- his sword, from hand to tip
+      { colours = { cloth = function(r, g, b) return b - r >= 16 and r < 70 end } }))   -- the character's own colours
+
+1. List the frames from the animations the game plays, not from file names, and look at EVERY one enlarged with rulers (`view_sprite`, scale 4).
+   White effects hide among white sleeves and blades. Effects outside the attacks count too (landing dust, breath).
+2. Tell the user how many frames have it and which need more than erasing.
+3. Put all frames' lists in one Lua file next to the project and write to a new folder; the originals are only read. Start with one frame.
+4. Repair in this order: `paint` for a thin line across cloth, `copy` for a hidden limb or legs, the neighbour's whole frame when a burst
+   hid his chest (same pose only). `paint` keeps to the colours named: give the cloth's own, or dark edge pixels of the effect get spread.
+5. A slash often stands in for the sword. Once it is gone he swings an empty hand: draw the `blade` in the hand that swings, and only one sword.
+   Default colours, 4 px width and guard are a katana's on a character about 110 px tall; change them with `set`.
+6. Look at every result enlarged on a mid-tone background, fix, run again. Then see them in motion, with the new effect on top.
+- `main` keeps the biggest piece, and a big slash can be bigger than the character. Use `keep` with a rough shape round him first.
+- Same picture size, same place, same frame count, or he jumps in the game. Check that no hit box is measured from the picture.
+- The `run_lua_script` tool stops after 60 s: about 100 frames at a time.
 
 ## Tile sheets
 Flat dark background shut in by vines or moss. No resize, no palette, no questions about them. Use `clean_vine_gaps.lua` as above, then
